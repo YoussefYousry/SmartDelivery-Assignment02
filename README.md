@@ -75,10 +75,15 @@ The program asks for each value one by one. Type the value and press **Enter**.
 | Destination Country | - | - | `Germany` |
 | Customs Fee (EGP) | - | - | `100` |
 
-Then:
+Then use the **menu** (it keeps coming back until you choose `4`):
 
-- Tracking code to **search**: `SH003` (search as many times as you like), then type `done`
-- Tracking code to **remove**: `SH002`
+| Menu option | Type | Then type | Result |
+|-------------|------|-----------|--------|
+| 1. Search | `1` | `SH003` | Shows the International shipment |
+| 1. Search | `1` | `XYZ999` | `Shipment not found.` |
+| 2. Remove | `2` | `SH002` | `Shipment Removed Successfully.` + remaining shipments |
+| 3. Show all | `3` | - | Prints every shipment still in the center |
+| 4. Exit | `4` | - | `Goodbye.` |
 
 ### Full sample session
 
@@ -163,7 +168,14 @@ Destination Country : Germany
 Customs Fee         : 100 EGP
 Estimated Cost      : 260 EGP
 
-Enter a tracking code to search (or 'done' to finish): SH003
+========== Menu ==========
+1. Search for a shipment
+2. Remove a shipment
+3. Show all shipments
+4. Exit
+Choose an option (1-4): 1
+
+Enter a tracking code to search: SH003
 
 Shipment found:
 International Shipment
@@ -172,7 +184,9 @@ Tracking Code       : SH003
 ...
 Estimated Cost      : 260 EGP
 
-Enter a tracking code to search (or 'done' to finish): done
+========== Menu ==========
+...
+Choose an option (1-4): 2
 
 Enter a tracking code to remove: SH002
 Shipment Removed Successfully.
@@ -190,6 +204,11 @@ Estimated Cost      : 95 EGP
 International Shipment
 ...
 Estimated Cost      : 260 EGP
+
+========== Menu ==========
+...
+Choose an option (1-4): 4
+Goodbye.
 ```
 
 **Check the costs:**
@@ -206,9 +225,10 @@ These are the same numbers as the assignment's expected output.
 
 | Test | Type | Expected |
 |------|------|----------|
-| Search a missing code | `XYZ999` | `Shipment not found.` |
-| Stop searching | `done` | Leaves the search loop and continues |
-| Remove a missing code | `XYZ999` | `Shipment not found.` |
+| Search a missing code | Menu `1`, then `XYZ999` | `Shipment not found.` |
+| Invalid menu choice | `5` or `abc` | `Please choose 1, 2, 3, or 4.` and the menu asks again |
+| Remove a missing code | Menu `2`, then `XYZ999` | `Shipment not found.` |
+| Remove everything | Menu `2` three times | `No shipments.` |
 | Search in lowercase | `sh003` | Finds SH003 (not case-sensitive) |
 | Zero extra/customs fee | `0` | Accepted (fees can be 0) |
 | Decimals | weight `2.5`, fee `99.99` | Cost printed exactly, e.g. `112.49 EGP` |

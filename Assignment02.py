@@ -440,6 +440,22 @@ def ask(prompt, validate, convert=str):
             print(f"  -> Invalid: {error} Try again.")
 
 
+MENU = """
+========== Menu ==========
+1. Search for a shipment
+2. Remove a shipment
+3. Show all shipments
+4. Exit
+Choose an option (1-4): """
+
+
+def validate_menu_choice(value):
+    value = value.strip()
+    if value not in ("1", "2", "3", "4"):
+        raise ValueError("Please choose 1, 2, 3, or 4.")
+    return value
+
+
 def read_common_data(title, center, used_codes):
     print(f"\n--- {title} ---")
 
@@ -501,29 +517,38 @@ def main():
     print()
     center.print_all_shipments()
 
-    # 9. Search for a shipment by tracking code (bonus: repeat until the user types 'done')
+    # 9 -> 11. Menu: search, remove (then print remaining), show all, until the user exits
     while True:
-        code = ask("\nEnter a tracking code to search (or 'done' to finish): ",
-                   lambda v: check_not_empty(v, "Tracking code"))
-        if code.lower() == "done":
-            break
-        found = center.find_shipment(code)
-        if found is not None:
-            print("\nShipment found:")
-            found.print_shipment()
+        choice = ask(MENU, validate_menu_choice)
+
+        if choice == "1":
+            # 9. Search for a shipment by tracking code
+            code = ask("\nEnter a tracking code to search: ", lambda v: check_not_empty(v, "Tracking code"))
+            found = center.find_shipment(code)
+            if found is not None:
+                print("\nShipment found:")
+                found.print_shipment()
+            else:
+                print("Shipment not found.")
+
+        elif choice == "2":
+            # 10. Remove one shipment by tracking code
+            code = ask("\nEnter a tracking code to remove: ", lambda v: check_not_empty(v, "Tracking code"))
+            if center.remove_shipment(code):
+                print("Shipment Removed Successfully.")
+                # 11. Print the remaining shipments
+                print("\nRemaining Shipments:")
+                center.print_all_shipments()
+            else:
+                print("Shipment not found.")
+
+        elif choice == "3":
+            print()
+            center.print_all_shipments()
+
         else:
-            print("Shipment not found.")
-
-    # 10. Remove one shipment by tracking code
-    code = ask("\nEnter a tracking code to remove: ", lambda v: check_not_empty(v, "Tracking code"))
-    if center.remove_shipment(code):
-        print("Shipment Removed Successfully.")
-    else:
-        print("Shipment not found.")
-
-    # 11. Print the remaining shipments
-    print("\nRemaining Shipments:")
-    center.print_all_shipments()
+            print("Goodbye.")
+            break
 
 
 if __name__ == "__main__":
