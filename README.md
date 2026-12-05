@@ -77,7 +77,7 @@ The program asks for each value one by one. Type the value and press **Enter**.
 
 Then:
 
-- Tracking code to **search**: `SH003`
+- Tracking code to **search**: `SH003` (search as many times as you like), then type `done`
 - Tracking code to **remove**: `SH002`
 
 ### Full sample session
@@ -163,7 +163,7 @@ Destination Country : Germany
 Customs Fee         : 100 EGP
 Estimated Cost      : 260 EGP
 
-Enter a tracking code to search: SH003
+Enter a tracking code to search (or 'done' to finish): SH003
 
 Shipment found:
 International Shipment
@@ -171,6 +171,8 @@ International Shipment
 Tracking Code       : SH003
 ...
 Estimated Cost      : 260 EGP
+
+Enter a tracking code to search (or 'done' to finish): done
 
 Enter a tracking code to remove: SH002
 Shipment Removed Successfully.
@@ -205,6 +207,7 @@ These are the same numbers as the assignment's expected output.
 | Test | Type | Expected |
 |------|------|----------|
 | Search a missing code | `XYZ999` | `Shipment not found.` |
+| Stop searching | `done` | Leaves the search loop and continues |
 | Remove a missing code | `XYZ999` | `Shipment not found.` |
 | Search in lowercase | `sh003` | Finds SH003 (not case-sensitive) |
 | Zero extra/customs fee | `0` | Accepted (fees can be 0) |

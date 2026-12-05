@@ -501,14 +501,18 @@ def main():
     print()
     center.print_all_shipments()
 
-    # 9. Search for a shipment by tracking code
-    code = ask("\nEnter a tracking code to search: ", lambda v: check_not_empty(v, "Tracking code"))
-    found = center.find_shipment(code)
-    if found is not None:
-        print("\nShipment found:")
-        found.print_shipment()
-    else:
-        print("Shipment not found.")
+    # 9. Search for a shipment by tracking code (bonus: repeat until the user types 'done')
+    while True:
+        code = ask("\nEnter a tracking code to search (or 'done' to finish): ",
+                   lambda v: check_not_empty(v, "Tracking code"))
+        if code.lower() == "done":
+            break
+        found = center.find_shipment(code)
+        if found is not None:
+            print("\nShipment found:")
+            found.print_shipment()
+        else:
+            print("Shipment not found.")
 
     # 10. Remove one shipment by tracking code
     code = ask("\nEnter a tracking code to remove: ", lambda v: check_not_empty(v, "Tracking code"))
